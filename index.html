@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavala Studio | Candy Doku</title>
+<meta name="description" content="Candy Doku: Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz.">
+<meta property="og:title" content="Candy Doku: Şeker Sudoku">
+<meta property="og:description" content="Sudoku ile şeker patlatma bir arada. Android için ücretsiz.">
+<meta property="og:image" content="https://kavala-g.github.io/paylasim.jpg">
+<link rel="icon" href="simge.png">
+<style>
+@font-face{font-family:Baloo;src:url(baloo2.woff) format("woff");font-weight:400 800;font-display:swap}
+:root{--mor:#4a1a8c;--uzum:#2f0f5e;--pembe:#ff8fc6;--leylak:#9a5be8;--krem:#fff4e6;--yesil:#1f8a12}
+*{box-sizing:border-box}
+body{margin:0;font:500 1.125rem/1.55 Baloo,system-ui,sans-serif;color:var(--uzum);background:var(--krem)}
+.ic{width:min(1080px,100% - 40px);margin-inline:auto}
+a{color:inherit}
+:focus-visible{outline:4px solid #ffd23f;outline-offset:3px}
+h1,h2,p{margin:0}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.1;font-weight:800;text-wrap:balance}
+.ust{background:linear-gradient(var(--pembe),var(--leylak));padding:18px 0 72px}
+.serit{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.dil{font:inherit;background:none;border:0;text-decoration:underline;text-underline-offset:4px;color:inherit;padding:10px 0;cursor:pointer}
+.acilis{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:20px}
+.logo{display:block;width:min(400px,86%);height:auto;margin-left:-14px}
+h1{font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.1;font-weight:800;margin:18px 0 12px;text-wrap:balance}
+.acilis p{max-width:44ch}
+.indir{display:inline-block;margin-top:24px;padding:13px 28px 11px;border-radius:18px;background:var(--yesil);color:#fff;font-weight:800;font-size:1.25rem;text-decoration:none;box-shadow:inset 0 3px 0 #6fd457,0 6px 0 #0f5507}
+.indir:active{transform:translateY(4px);box-shadow:inset 0 3px 0 #6fd457,0 2px 0 #0f5507}
+.oyun{justify-self:center;width:min(400px,100%);text-align:center}
+.tahta{display:grid;grid-template-columns:repeat(3,1fr);background:#fffaf3;border:10px solid transparent;border-radius:30px;background:linear-gradient(#fffaf3,#fffaf3) padding-box,repeating-linear-gradient(45deg,#e8324f 0 14px,#fff 14px 28px) border-box;box-shadow:0 14px 0 #6d33b8}
+.tahta div{aspect-ratio:1;padding:7%;border:1px solid #f0c9dc}
+.tahta div:nth-child(1){border-top-left-radius:20px}.tahta div:nth-child(3){border-top-right-radius:20px}.tahta div:nth-child(7){border-bottom-left-radius:20px}.tahta div:nth-child(9){border-bottom-right-radius:20px}
+.tahta img{width:100%;height:100%;display:block}
+.tahta .bos{background:#ffe59a;box-shadow:inset 0 0 0 4px #ffb300;border-radius:12px}
+.soru{font-weight:700;margin:32px auto 10px!important;min-height:1.6em}
+.tepsi{display:flex;justify-content:center;gap:14px}
+.tepsi button{width:76px;height:76px;padding:8px;border:0;border-radius:20px;background:#fffaf3;box-shadow:0 5px 0 #4a1a8c;cursor:pointer}
+.tepsi img{width:100%;height:100%}
+.tepsi .yanlis{animation:salla .35s}
+.patla img{animation:patla .6s cubic-bezier(.3,1.6,.6,1) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes salla{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes patla{40%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(0) rotate(-20deg);opacity:0}}
+.engeller{padding:80px 0}
+.engeller ul{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:26px 56px}
+.engeller li{display:flex;gap:18px;align-items:center}
+.engeller li:first-child{grid-column:1/-1;font-size:1.3rem}
+.engeller img{width:72px;height:72px;flex:none}
+.engeller li:first-child img{width:112px;height:112px}
+.engeller b{display:block;font-weight:800;line-height:1.2}
+.ekranlar{background:var(--leylak);padding:72px 0 80px}
+.ekranlar h2{color:#fff}
+.kaydir{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:32px}
+.kaydir img{width:100%;height:auto;display:block;border-radius:22px}
+footer{background:var(--uzum);color:#fff;padding:56px 0 64px}
+footer .ic{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:end}
+footer p{max-width:46ch;margin-top:8px}
+footer nav{display:grid;gap:6px;justify-items:start}
+footer a{padding:6px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+@media(max-width:760px){
+.acilis,.engeller ul,footer .ic{grid-template-columns:1fr}.acilis{gap:36px}.engeller{padding:56px 0}.engeller ul{gap:22px}
+.kaydir{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding-inline:20px;scroll-padding:20px}.kaydir img{scroll-snap-align:start}}
+@media(prefers-reduced-motion:reduce){.patla img,.tepsi .yanlis{animation-duration:.01s;animation-delay:0s}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="ic">
+  <div class="serit"><span>Kavala Studio</span><button class="dil" id="dil" type="button">English</button></div>
+  <div class="acilis">
+    <div>
+      <img class="logo" src="logo.webp" width="900" height="692" alt="Candy Doku">
+      <h1 data-t="baslik">Sudoku çöz, şekerleri patlat</h1>
+      <p data-t="giris">Rakamların yerinde şekerler var. Satırı, sütunu ya da 3×3 bloğu tamamla; hepsi patlasın. İnternetsiz de oynanır.</p>
+      <a class="indir" id="indir" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku" data-t="indir">Google Play'den indir</a>
+    </div>
+    <div class="oyun">
+      <div class="tahta" id="tahta"></div>
+      <p class="soru" id="soru" aria-live="polite"></p>
+      <div class="tepsi" id="tepsi"></div>
+    </div>
+  </div>
+</div></header>
+<main>
+<section class="engeller"><div class="ic">
+  <h2 data-t="engelb">Tahtada yalnız değilsin</h2>
+  <ul>
+    <li><img src="engel_cikolata.webp" alt=""><span><b data-t="e1">Çikolata</b><span data-t="e1a">Her hatanda biraz daha yayılır.</span></span></li>
+    <li><img src="engel_buz1.webp" alt=""><span><b data-t="e2">Buz</b><span data-t="e2a">Yanındaki hücreyi doldurunca kırılır.</span></span></li>
+    <li><img src="engel_kafes.webp" alt=""><span><b data-t="e3">Kafes</b><span data-t="e3a">Komşu hücreyi çözünce açılır.</span></span></li>
+    <li><img src="engel_jole.webp" alt=""><span><b data-t="e4">Jöle</b><span data-t="e4a">Doğru şekeri üstüne koyunca temizlenir.</span></span></li>
+    <li><img src="engel_bomba2.webp" alt=""><span><b data-t="e5">Bomba</b><span data-t="e5a">Sayaç bitmeden söndürmen gerekir.</span></span></li>
+  </ul>
+</div></section>
+<section class="ekranlar"><div class="ic">
+  <h2 data-t="ekranb">510 seviye, günlük bulmaca ve klasik sudoku</h2>
+  <div class="kaydir" id="kaydir" tabindex="0"></div>
+</div></section>
+</main>
+<footer><div class="ic">
+  <div><h2>Kavala Studio</h2><p data-t="alt">Android için oyunlar yapıyoruz. Candy Doku ücretsizdir; reklam ve isteğe bağlı satın alma içerir.</p></div>
+  <nav><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a><a href="https://kavala-g.github.io/candydoku-privacy/" data-t="gizli">Candy Doku gizlilik politikası</a></nav>
+</div></footer>
+<script>
+const EN={baslik:"Solve sudoku, burst the candies",giris:"Candies take the place of numbers. Finish a row, a column or a 3×3 box and they all burst. Works offline too.",indir:"Get it on Google Play",engelb:"You're not alone on the board",e1:"Chocolate",e1a:"Spreads a little more with every mistake.",e2:"Ice",e2a:"Cracks when you fill the cell next to it.",e3:"Cage",e3a:"Opens when you solve a neighboring cell.",e4:"Jelly",e4a:"Clears when you place the right candy on it.",e5:"Bomb",e5a:"Defuse it before the counter runs out.",ekranb:"510 levels, a daily puzzle and classic sudoku",alt:"We make games for Android. Candy Doku is free, with ads and optional purchases.",gizli:"Candy Doku privacy policy",soru:"Which candy is missing?",dogru:"All nine candies. Boom!",yanlis:"That one is already in the box.",seker:"Candy",ekran:"Candy Doku screenshot"};
+const TR={soru:"Hangi şeker eksik?",dogru:"Dokuzu da tamam. Patladı!",yanlis:"O şeker blokta zaten var.",seker:"Şeker",ekran:"Candy Doku ekran görüntüsü"};
+const $=i=>document.getElementById(i);
+document.querySelectorAll("[data-t]").forEach(e=>TR[e.dataset.t]=e.textContent);
+let dil=(navigator.language||"").startsWith("tr")?"tr":"en",T,eksik,kilit;
+const karis=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const resim=n=>`<img src="seker${n}.webp" alt="${T.seker} ${n}">`;
+function yeni(){
+  kilit=false;const s=karis([1,2,3,4,5,6,7,8,9]),b=Math.random()*9|0;eksik=s[b];
+  const t=$("tahta");t.classList.remove("patla");
+  t.innerHTML=s.map((n,i)=>`<div style="--i:${i}"${i==b?' class="bos"':""}>${i==b?"":resim(n)}</div>`).join("");
+  $("soru").textContent=T.soru;
+  $("tepsi").innerHTML=karis([eksik,...karis(s.filter(n=>n!=eksik)).slice(0,2)]).map(n=>`<button type="button" data-n="${n}">${resim(n)}</button>`).join("");
+}
+$("tepsi").onclick=e=>{
+  const b=e.target.closest("button");if(!b||kilit)return;
+  if(b.dataset.n!=eksik){$("soru").textContent=T.yanlis;b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");return}
+  kilit=true;const h=document.querySelector(".bos");h.innerHTML=resim(eksik);h.classList.remove("bos");
+  $("soru").textContent=T.dogru;
+  setTimeout(()=>$("tahta").classList.add("patla"),350);setTimeout(yeni,1900);
+};
+function dilYaz(){
+  T=dil=="tr"?TR:EN;document.documentElement.lang=dil;
+  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t]);
+  const d=$("dil");d.textContent=dil=="tr"?"English":"Türkçe";d.lang=dil=="tr"?"en":"tr";
+  $("kaydir").innerHTML=["01","02","04","07"].map((k,i)=>`<img src="${dil}-${k}.webp" width="540" height="960" loading="lazy" alt="${T.ekran} ${i+1}">`).join("");
+  $("indir").href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&hl="+dil;yeni();
+}
+$("dil").onclick=()=>{dil=dil=="tr"?"en":"tr";dilYaz()};
+dilYaz();
+</script>
+</body>
+</html>
