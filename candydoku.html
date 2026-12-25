@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr" data-baslik-en="Candy Doku: Sweet Sudoku | Kavala Studio">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candy Doku: Şeker Sudoku | Kavala Studio</title>
+<meta name="description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz.">
+<meta property="og:title" content="Candy Doku: Şeker Sudoku | Kavala Studio">
+<meta property="og:description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz.">
+<meta property="og:image" content="https://kavala-g.github.io/paylasim.jpg">
+<meta property="og:url" content="https://kavala-g.github.io/candydoku">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kavala-g.github.io/candydoku">
+<link rel="icon" href="simge.png">
+<link rel="stylesheet" href="stil.css">
+<style>
+.ust{position:relative;background:linear-gradient(#ff8fc6,#9a5be8);padding:12px 0 90px;overflow:hidden}
+.acilis{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:16px}
+.logo{width:min(400px,86%);height:auto;margin-left:-14px}
+h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16px 0 12px;text-wrap:balance}
+.acilis p{max-width:42ch}
+.acilis .dugme{margin-top:24px}
+.oyun{justify-self:center;width:min(400px,100%);text-align:center}
+.tahta{display:grid;grid-template-columns:repeat(3,1fr);border:10px solid transparent;border-radius:30px;background:linear-gradient(#fffaf3,#fffaf3) padding-box,repeating-linear-gradient(45deg,#e8324f 0 14px,#fff 14px 28px) border-box;box-shadow:0 14px 0 #6d33b8}
+.tahta div{aspect-ratio:1;padding:7%;border:1px solid #f0c9dc}
+.tahta div:nth-child(1){border-top-left-radius:20px}.tahta div:nth-child(3){border-top-right-radius:20px}.tahta div:nth-child(7){border-bottom-left-radius:20px}.tahta div:nth-child(9){border-bottom-right-radius:20px}
+.tahta img{width:100%;height:100%}
+.tahta .bos{background:#ffe59a;box-shadow:inset 0 0 0 4px #ffb300;border-radius:12px}
+.soru{font-weight:700;margin:32px auto 10px!important;min-height:1.6em}
+.tepsi{display:flex;justify-content:center;gap:14px}
+.tepsi button{width:76px;height:76px;padding:8px;border:0;border-radius:20px;background:#fffaf3;box-shadow:0 5px 0 #4a1a8c;cursor:pointer}
+.tepsi button:active{transform:translateY(3px);box-shadow:0 2px 0 #4a1a8c}
+.tepsi .yanlis{animation:salla .35s}
+.patla img{animation:patla .6s cubic-bezier(.3,1.6,.6,1) forwards;animation-delay:calc(var(--i)*45ms)}
+@keyframes salla{25%{transform:translateX(-8px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@keyframes patla{40%{transform:scale(1.25) rotate(8deg);opacity:1}100%{transform:scale(0) rotate(-20deg);opacity:0}}
+.engeller{padding:84px 0 92px}
+.sira{display:grid;grid-template-columns:repeat(5,1fr);margin-top:36px;border:10px solid transparent;border-radius:34px;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(45deg,#8a3fe0 0 14px,#d3b2fa 14px 28px) border-box}
+.sira li{padding:26px 18px 28px;text-align:center;border-left:2px solid #f0c9dc}
+.sira li:first-child{border:0}
+.sira img{width:min(116px,80%);height:auto;margin:0 auto 14px}
+.sira b{display:block;font-size:1.3rem;font-weight:800;line-height:1.2}
+.sira span{font-size:1.05rem;line-height:1.4;display:block}
+.diyar{background:url(c-diyar.webp) 50% 24%/cover;padding:70px 0}
+.kutu{background:#fffaf4;border-radius:36px;padding:44px 48px;display:grid;grid-template-columns:1.25fr 1fr;gap:36px;align-items:center;max-width:900px;margin-inline:auto}
+.kutu p{margin-top:12px;max-width:42ch}
+.kutu img{width:100%;height:auto}
+.ekranlar{background:#9a5be8;color:#fff}
+.bitis{text-align:center;padding:76px 0 84px}
+.bitis h2{max-width:20ch;margin:0 auto 24px}
+@media(max-width:800px){.acilis,.kutu{grid-template-columns:1fr;gap:36px}.ust{padding-bottom:64px}.engeller{padding:56px 0 60px}
+.sira{grid-template-columns:1fr}.sira li{display:grid;grid-template-columns:72px 1fr;column-gap:18px;text-align:left;padding:14px 18px;border:0;border-top:2px solid #f0c9dc;align-items:center}.sira img{grid-row:span 2;width:72px;margin:0}.sira b{align-self:end}.sira span{align-self:start}
+.diyar{padding:44px 0}.kutu{padding:30px 26px;gap:18px}.kutu img{max-width:240px;margin:auto}}
+</style>
+</head>
+<body>
+<header class="ust"><div class="ic">
+  <div class="serit"><a href="./">Kavala Studio</a><button class="dil" id="dil" type="button">English</button></div>
+  <div class="acilis">
+    <div>
+      <img class="logo" src="logo.webp" width="900" height="692" alt="Candy Doku">
+      <h1 data-en="Solve sudoku, burst the candies">Sudoku çöz, şekerleri patlat</h1>
+      <p data-en="Candies take the place of numbers. Finish a row, a column or a 3×3 box and they all burst. Give it a try.">Rakamların yerinde şekerler var. Satırı, sütunu ya da 3×3 bloğu tamamla; hepsi patlasın. Dene bakalım.</p>
+      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku" data-en="Get it on Google Play">Google Play'den indir</a>
+    </div>
+    <div class="oyun"><div class="tahta" id="tahta"></div><p class="soru" id="soru" aria-live="polite"></p><div class="tepsi" id="tepsi"></div></div>
+  </div>
+</div></header>
+<main>
+<section class="engeller"><div class="ic">
+  <h2 data-en="The board fights back">Tahta sana karşı koyar</h2>
+  <ul class="sira">
+    <li><img src="engel_buz1.webp" width="144" height="144" alt=""><b data-en="Ice">Buz</b><span data-en="Fill the cell next to it and it cracks.">Yanındaki hücreyi doldur, kırılsın.</span></li>
+    <li><img src="engel_cikolata.webp" width="144" height="144" alt=""><b data-en="Chocolate">Çikolata</b><span data-en="It spreads with every mistake.">Her hatanda biraz daha yayılır.</span></li>
+    <li><img src="engel_kafes.webp" width="144" height="144" alt=""><b data-en="Cage">Kafes</b><span data-en="Solve a neighboring cell to open it.">Komşu hücreyi çöz, açılsın.</span></li>
+    <li><img src="engel_jole.webp" width="144" height="144" alt=""><b data-en="Jelly">Jöle</b><span data-en="Place the right candy on it.">Doğru şekeri tam üstüne koy.</span></li>
+    <li><img src="engel_bomba2.webp" width="144" height="144" alt=""><b data-en="Bomb">Bomba</b><span data-en="Defuse it before time runs out.">Sayaç bitmeden söndür.</span></li>
+  </ul>
+</div></section>
+<section class="diyar"><div class="ic"><div class="kutu">
+  <div><h2 data-en="Stuck? Ask the Bulb">Takıldın mı? Ampul'e sor</h2><p data-en="It shows the next logical step on the board and explains why in plain words. If sudoku is new to you, this is how you learn it.">Sıradaki mantıklı adımı tahtada gösterir, nedenini de sade bir dille anlatır. Sudoku'ya yeni başlıyorsan böyle öğrenirsin.</p></div>
+  <img src="c-maskot_sasgin.webp" width="640" height="468" alt="">
+</div></div></section>
+<section class="ekranlar"><div class="ic"><h2 data-en="510 levels, a daily puzzle and classic sudoku">510 seviye, günlük bulmaca ve klasik sudoku</h2></div>
+<div class="kaydir" tabindex="0" role="group" aria-label="Candy Doku">
+<img data-dilli="*-01.webp" src="tr-01.webp" width="540" height="960" loading="lazy" alt="Candy Doku 1">
+<img data-dilli="*-02.webp" src="tr-02.webp" width="540" height="960" loading="lazy" alt="Candy Doku 2">
+<img data-dilli="*-03.webp" src="tr-03.webp" width="540" height="960" loading="lazy" alt="Candy Doku 3">
+<img data-dilli="*-04.webp" src="tr-04.webp" width="540" height="960" loading="lazy" alt="Candy Doku 4">
+<img data-dilli="*-07.webp" src="tr-07.webp" width="540" height="960" loading="lazy" alt="Candy Doku 5">
+<img data-dilli="*-08.webp" src="tr-08.webp" width="540" height="960" loading="lazy" alt="Candy Doku 6">
+</div></section>
+<section class="bitis"><div class="ic"><h2 data-en="The candies are ready, the board is waiting">Şekerler hazır, tahta seni bekliyor</h2><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku" data-en="Get it on Google Play">Google Play'den indir</a></div></section>
+</main>
+<footer><div class="ic">
+  <div><h2>Kavala Studio</h2><p data-en="We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.">Android için bulmaca oyunları yapıyoruz. Bir hata, bir fikir ya da geçemediğin bir bölüm: bize yaz.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
+  <nav aria-label="Oyunlar"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
+  <nav aria-label="Gizlilik"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
+</div></footer>
+<script src="ortak.js"></script>
+<script>
+let eksik,kilit;
+const resim=n=>`<img src="seker${n}.webp" alt="${L("Şeker","Candy")} ${n}">`;
+function yeni(){
+  kilit=false;const s=karis([1,2,3,4,5,6,7,8,9]),b=Math.random()*9|0;eksik=s[b];
+  const t=$("tahta");t.classList.remove("patla");
+  t.innerHTML=s.map((n,i)=>`<div style="--i:${i}"${i==b?' class="bos"':""}>${i==b?"":resim(n)}</div>`).join("");
+  $("soru").textContent=L("Hangi şeker eksik?","Which candy is missing?");
+  $("tepsi").innerHTML=karis([eksik,...karis(s.filter(n=>n!=eksik)).slice(0,2)]).map(n=>`<button type="button" data-n="${n}">${resim(n)}</button>`).join("");
+}
+$("tepsi").onclick=e=>{
+  const b=e.target.closest("button");if(!b||kilit)return;
+  if(b.dataset.n!=eksik){$("soru").textContent=L("O şeker blokta zaten var.","That one is already in the box.");b.classList.remove("yanlis");void b.offsetWidth;b.classList.add("yanlis");return}
+  kilit=true;const h=document.querySelector(".bos");h.innerHTML=resim(eksik);h.classList.remove("bos");
+  $("soru").textContent=L("Dokuzu da tamam. Patladı!","All nine candies. Boom!");
+  setTimeout(()=>$("tahta").classList.add("patla"),350);setTimeout(yeni,1900);
+};
+addEventListener("dil",yeni);
+</script>
+</body>
+</html>
