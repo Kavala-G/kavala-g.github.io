@@ -11,14 +11,15 @@
 <meta property="og:url" content="https://kavala-g.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kavala-g.github.io/">
-<link rel="icon" href="simge.png">
+<link rel="icon" href="studyo-k.png">
 <link rel="stylesheet" href="stil.css">
 <style>
 .tepe{padding:16px 0 18px}
-.tepe .serit{align-items:end}
-.tepe h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1;font-weight:800;letter-spacing:-.02em}
-.tepe p{font-size:1.15rem}
-.kapilar{display:grid;grid-template-columns:1fr 1fr;min-height:max(600px,calc(100svh - 96px));background:#fff;overflow:hidden;transition:grid-template-columns .55s cubic-bezier(.3,.9,.3,1)}
+.tepe .serit{align-items:center}
+.tepe .marka{display:flex;align-items:center;gap:30px}
+.tepe h1 img{width:148px;height:auto}
+.tepe p{font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.2;font-weight:700;max-width:16ch}
+.kapilar{display:grid;grid-template-columns:1fr 1fr;min-height:max(600px,calc(100svh - 182px));background:#fff;overflow:hidden;transition:grid-template-columns .55s cubic-bezier(.3,.9,.3,1)}
 .kapi{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 60px 190px;isolation:isolate;min-width:0}
 .kapi>.zemin{position:absolute;inset:0;z-index:-1;background-size:cover}
 .seker{clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
@@ -46,7 +47,7 @@
 .soz ul{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
 .soz li img{height:96px;width:auto;margin-bottom:14px}
 .soz b{display:block;font-size:1.35rem;font-weight:800;line-height:1.2;margin-bottom:4px}
-@media(max-width:800px){.tepe .serit{align-items:center}.tepe p{margin-top:6px}
+@media(max-width:800px){.tepe .serit{align-items:start}.tepe .marka{gap:16px}.tepe h1{flex:none}.tepe h1 img{width:92px}
 .kapilar{grid-template-columns:1fr;min-height:0}.kapi{padding:48px 20px 190px;min-height:620px}
 .seker{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}.bahce{margin:-36px 0 0;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);padding-top:90px}
 .maskot{width:240px;bottom:12px}.ari{width:64px;top:7%;right:8%}.saksilar{width:96%}
@@ -55,8 +56,7 @@
 </head>
 <body>
 <header class="tepe"><div class="ic">
-  <div class="serit"><h1>Kavala Studio</h1><button class="dil" id="dil" type="button">English</button></div>
-  <p data-en="Two puzzle games, two different worlds.">İki bulmaca oyunu, iki ayrı dünya.</p>
+  <div class="serit"><div class="marka"><h1><img src="studyo-logo.webp" width="640" height="638" alt="Kavala Studio"></h1><p data-en="Two puzzle games, two different worlds.">İki bulmaca oyunu, iki ayrı dünya.</p></div><button class="dil" id="dil" type="button">English</button></div>
 </div></header>
 <main>
 <div class="kapilar">
