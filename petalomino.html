@@ -70,14 +70,16 @@ h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;font-weight:800;margin:22px
 .secim span{display:block;padding:10px 20px 7px;border-radius:16px;font-weight:700;font-size:1.2rem}
 .secim label:hover span{background:#ece3fb}
 .secim input:checked+span{background:#5b2fc0;color:#fff}
-.secim input:focus-visible+span{outline:4px solid #ffb300;outline-offset:2px}
+.secim input:focus-visible+span{outline:3px solid #ffd23f;outline-offset:3px;box-shadow:0 0 0 3px #17124a}
 .onizle{width:100%;height:auto;border-radius:32px;background:#211c63}
 .ekranlar{background:#5b2fc0}
 .bitis{text-align:center;padding:80px 0 88px;background:linear-gradient(#5b2fc0,#17124a)}
 .bitis h2{max-width:22ch;margin:0 auto 24px}
 .bitis .yakinda{margin:0 auto 18px}
 footer{background:#0f0c38}
-@media(max-width:800px){.gok{padding-bottom:70px}.acilis{grid-template-columns:1fr;gap:30px}.ay{width:640px;left:-130px}.cayir{height:300px}
+@media(max-width:800px){.gok{padding-bottom:70px}.acilis{grid-template-columns:1fr;gap:30px}.ay{width:640px;left:-130px}.cayir{height:300px}.gok{padding-top:8px}.acilis{gap:14px;margin-top:4px}.acilis>div:first-child{display:grid;grid-template-columns:140px 1fr;column-gap:14px;align-items:center}
+.logo{width:140px}h1{font-size:1.45rem;margin:0}.acilis p{grid-column:span 2;font-size:1rem;line-height:1.4;margin-top:8px}.acilis .yakinda,.acilis .dugme{grid-column:span 2;justify-self:start;margin-top:10px}
+.tahta{width:min(264px,100%);margin:auto}.panel{padding-top:6px}.soru{min-height:2.8em}.tepsi{margin:2px 0 16px}
 .yol{padding:60px 0}.yol .adimlar{grid-template-columns:1fr;gap:34px;margin-top:28px}.sahne{height:auto;margin-bottom:12px}
 .pano{flex-direction:column;height:auto}.pano figure,.pano figure:first-child,.pano figure:last-child{flex:none!important;height:210px;margin:-22px 0 0;clip-path:polygon(0 28px,100% 0,100% calc(100% - 28px),0 100%)}.pano figure:first-child{margin:0}.pano figcaption{bottom:44px}
 .tema{padding:60px 0}.tema .duzen{grid-template-columns:1fr;gap:22px;margin-top:22px}.secim{display:flex;flex-wrap:wrap}.secim span{padding:7px 14px 4px;font-size:1.05rem;background:#ece3fb}.duzen .onizle{order:-1}.onizle{border-radius:22px}}
@@ -111,15 +113,15 @@ footer{background:#0f0c38}
 <section class="tema"><div class="ic">
   <h2 data-en="Seven worlds, same garden rules">Yedi dünya, aynı bahçe kuralı</h2>
   <div class="duzen"><fieldset class="secim" id="secim" aria-label="Tema" data-en-aria-label="Theme"><label><input type="radio" name="tema" value="classic" checked><span data-en="Night garden">Gece bahçesi</span></label><label><input type="radio" name="tema" value="candy"><span data-en="Candy">Şeker</span></label><label><input type="radio" name="tema" value="ocean"><span data-en="Ocean">Okyanus</span></label><label><input type="radio" name="tema" value="forest"><span data-en="Forest">Orman</span></label><label><input type="radio" name="tema" value="sunset"><span data-en="Sunset">Gün batımı</span></label><label><input type="radio" name="tema" value="neon"><span data-en="Neon">Neon</span></label><label><input type="radio" name="tema" value="royal"><span data-en="Royal">Kraliyet</span></label></fieldset>
-  <img class="onizle" id="onizle" src="p-tema-classic.webp" width="1200" height="860" alt="Petalomino"></div>
+  <img class="onizle" id="onizle" src="p-tema-classic.webp" width="1200" height="860" alt="Oyun tahtası, tema: Gece bahçesi" data-en-alt="Game board, theme: Night garden"></div>
 </div></section>
 <section class="ekranlar"><div class="ic"><h2 data-en="No timer, no rush">Süre yok, acele yok</h2></div>
 <div class="kaydir" tabindex="0" role="group" aria-label="Petalomino">
-<img data-dilli="p-*-1.webp" src="p-tr-1.webp" width="540" height="960" loading="lazy" alt="Petalomino 1">
-<img data-dilli="p-*-2.webp" src="p-tr-2.webp" width="540" height="960" loading="lazy" alt="Petalomino 2">
-<img data-dilli="p-*-3.webp" src="p-tr-3.webp" width="540" height="960" loading="lazy" alt="Petalomino 3">
-<img data-dilli="p-*-6.webp" src="p-tr-6.webp" width="540" height="960" loading="lazy" alt="Petalomino 4">
-<img data-dilli="p-*-7.webp" src="p-tr-7.webp" width="540" height="960" loading="lazy" alt="Petalomino 5">
+<img data-dilli="p-*-1.webp" src="p-tr-1.webp" width="540" height="960" loading="lazy" alt="Açan çiçekler tahtada zincirleme patlıyor, puanlar uçuşuyor" data-en-alt="Blooming flowers burst in a chain and points fly off the board">
+<img data-dilli="p-*-2.webp" src="p-tr-2.webp" width="540" height="960" loading="lazy" alt="Büyük çiçeğin çağırdığı arılar blokları boyuyor" data-en-alt="Bees called by a big flower repaint the blocks">
+<img data-dilli="p-*-3.webp" src="p-tr-3.webp" width="540" height="960" loading="lazy" alt="Kulübe bahçesi: saksılarda büyüyen beş çeşit çiçek" data-en-alt="Cottage garden with five kinds of flowers growing in planters">
+<img data-dilli="p-*-6.webp" src="p-tr-6.webp" width="540" height="960" loading="lazy" alt="Macera haritası: tamamlanan ve kilitli bölümler" data-en-alt="Adventure map with finished and locked levels">
+<img data-dilli="p-*-7.webp" src="p-tr-7.webp" width="540" height="960" loading="lazy" alt="Çiçek Festivali: zambak haftasının ödül çizgisi" data-en-alt="Flower Festival: the reward track for lily week">
 </div></section>
 <section class="bitis"><div class="ic"><h2 data-en="The garden gate opens soon">Bahçenin kapısı yakında açılıyor</h2><span class="yakinda" data-en="Coming soon to Google Play">Yakında Google Play'de</span><a class="dugme sari" href="mailto:kavalastudio.dev@gmail.com?subject=Petalomino%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver&amp;body=Merhaba%2C%20Petalomino%20Google%20Play%27e%20%C3%A7%C4%B1k%C4%B1nca%20bana%20haber%20verir%20misiniz%3F" data-en-href="mailto:kavalastudio.dev@gmail.com?subject=Tell%20me%20when%20Petalomino%20is%20out&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Petalomino%20is%20out%20on%20Google%20Play." data-en="Tell me when it's out">Çıkınca haber ver</a></div></section>
 </main>
@@ -174,7 +176,7 @@ $("tepsi").onclick=async e=>{
   if(c==renk)renk=(renk+1)%5;yeni();
 };
 bahce();yeni();
-$("secim").onchange=e=>{$("onizle").src=`${KOK}p-tema-${e.target.value}.webp`};
+$("secim").onchange=e=>{const o=$("onizle");o.src=`${KOK}p-tema-${e.target.value}.webp`;o.alt=L("Oyun tahtası, tema: ","Game board, theme: ")+e.target.nextElementSibling.textContent};
 // Resimler önceden yüklensin, ilk hamlede gecikme olmasın.
 addEventListener("load",()=>{for(let c=0;c<5;c++)["acik"+c,"cicek"+c,`bitki${c}-2`,`bitki${c}-4`].forEach(n=>new Image().src=`${KOK}p-${n}.webp`);document.querySelectorAll("#secim input").forEach(i=>new Image().src=`${KOK}p-tema-${i.value}.webp`)});
 </script>

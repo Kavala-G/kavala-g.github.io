@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayfa bulunamadı | Kavala Studio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/studyo-k.png">
+<link rel="stylesheet" href="/stil.css">
+<style>
+body{min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:linear-gradient(#ff8fc6,#c072d9)}
+.serit{padding-top:12px}
+main{display:grid;place-content:center;justify-items:center;text-align:center;padding:24px 20px 72px}
+main img{width:min(320px,74vw)}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.08;font-weight:800;margin:20px 0 10px;text-wrap:balance}
+main p{max-width:38ch}
+.is{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:26px}
+</style>
+</head>
+<body>
+<header class="ic"><div class="serit"><a class="marka" href="/"><img src="/studyo-k.png" width="192" height="192" alt="">Kavala Studio</a></div></header>
+<main>
+  <img src="/c-maskot_sasgin.webp" width="640" height="468" alt="">
+  <h1 data-en="This cell is empty">Bu hücre boş</h1>
+  <p data-en="The page you're looking for isn't here. The address may be wrong, or the page may have moved.">Aradığın sayfa burada yok. Adres yanlış yazılmış ya da sayfa taşınmış olabilir.</p>
+  <div class="is"><a class="dugme" href="/" data-en="Go to the home page">Ana sayfaya dön</a><a class="dugme mor" href="/candydoku">Candy Doku</a><a class="dugme mor" href="/petalomino">Petalomino</a></div>
+</main>
+<script>
+// GitHub Pages bulunamayan her adreste bu tek sayfayı gösterir; dili adrese göre seçilir.
+if(/^\/en(\/|$)/.test(location.pathname)){
+  document.documentElement.lang="en";document.title="Page not found | Kavala Studio";
+  document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset.en);
+  document.querySelectorAll("a").forEach(a=>a.href="/en"+a.getAttribute("href"));
+}
+</script>
+</body>
+</html>

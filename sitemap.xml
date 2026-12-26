@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://kavala-g.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://kavala-g.github.io/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/"/>
+  </url>
+  <url>
+    <loc>https://kavala-g.github.io/candydoku</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/candydoku"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/candydoku"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/candydoku"/>
+  </url>
+  <url>
+    <loc>https://kavala-g.github.io/en/candydoku</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/candydoku"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/candydoku"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/candydoku"/>
+  </url>
+  <url>
+    <loc>https://kavala-g.github.io/petalomino</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/petalomino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/petalomino"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/petalomino"/>
+  </url>
+  <url>
+    <loc>https://kavala-g.github.io/en/petalomino</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/petalomino"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/petalomino"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/petalomino"/>
+  </url>
+</urlset>

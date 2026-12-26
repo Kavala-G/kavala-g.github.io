@@ -17,15 +17,14 @@
 <link rel="icon" href="../studyo-k.png">
 <link rel="stylesheet" href="../stil.css">
 <style>
-.tepe{padding:16px 0 18px}
-.tepe .serit{align-items:center}
-.tepe .marka{display:flex;align-items:center;gap:30px}
-.tepe h1 img{width:148px;height:auto}
-.tepe p{font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.2;font-weight:700;max-width:16ch}
-.kapilar{display:grid;grid-template-columns:1fr 1fr;min-height:max(600px,calc(100svh - 182px));background:#fff;overflow:hidden;transition:grid-template-columns .55s cubic-bezier(.3,.9,.3,1)}
+.tepe{position:absolute;z-index:2;inset:0 0 auto;pointer-events:none}
+.tepe h1{width:176px;margin:auto;padding:12px 28px 14px;background:var(--kagit);border-radius:0 0 32px 32px;box-shadow:0 8px 26px #17124a59;pointer-events:auto;transition:translate .55s cubic-bezier(.3,.9,.3,1)}
+.tepe h1 img{width:120px;height:auto}
+.tepe .dil{position:absolute;top:18px;right:max(20px,(100% - 1360px)/2);padding:9px 18px 6px;border-radius:14px;background:var(--kagit);font-weight:700;text-decoration:none;pointer-events:auto}
+.kapilar{display:grid;grid-template-columns:1fr 1fr;min-height:max(640px,100svh);background:#fff;overflow:hidden;transition:grid-template-columns .55s cubic-bezier(.3,.9,.3,1)}
 .kapi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;justify-items:center;text-align:center;isolation:isolate;min-width:0}
-.seker{padding:36px 92px 0 36px}.bahce{padding:36px 44px 0 92px}
-.yazi{align-self:center;padding-bottom:130px}
+.seker{padding:96px 92px 0 36px}.bahce{padding:140px 44px 0 92px}
+.yazi{align-self:center;padding-bottom:120px}
 .ekran{align-self:end;width:clamp(230px,19vw,290px);height:auto;border:5px solid #fff;border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 10px 34px #17124a66;transition:transform .55s cubic-bezier(.3,1.5,.5,1);transform:translateY(14px)}
 .kapi>.zemin{position:absolute;inset:0;z-index:-1;background-size:cover}
 .seker{clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
@@ -47,6 +46,7 @@
 @keyframes uc{0%,100%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(-46px,26px) rotate(5deg)}70%{transform:translate(18px,44px) rotate(-6deg)}}
 @media(hover:hover) and (min-width:801px){
 .kapilar:has(.seker:hover){grid-template-columns:1.22fr 1fr}.kapilar:has(.bahce:hover){grid-template-columns:1fr 1.22fr}
+.tepe:has(+main .seker:hover) h1{translate:4.9vw 0}.tepe:has(+main .bahce:hover) h1{translate:-4.9vw 0}
 .kapi:hover .logo{transform:scale(1.04)}.kapi:hover .ekran{transform:none}.seker:hover .maskot{transform:translateY(-14px) rotate(-3deg)}
 .bahce:hover .saksilar img{transform:scale(1.08)}.bahce:hover .saksilar img:nth-child(2n){transition-delay:.07s}.bahce:hover .saksilar img:nth-child(3n){transition-delay:.13s}}
 .soz{padding:88px 0 96px}
@@ -54,19 +54,17 @@
 .soz ul{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
 .soz li img{height:96px;width:auto;margin-bottom:14px}
 .soz b{display:block;font-size:1.35rem;font-weight:800;line-height:1.2;margin-bottom:4px}
-@media(max-width:1180px){.kapi{grid-template-columns:1fr;row-gap:30px;align-content:space-between}.seker{padding:40px 70px 0 24px}.bahce{padding:40px 24px 0 70px}.yazi{align-self:start;padding:0}
+@media(max-width:1180px){.kapi{grid-template-columns:1fr;row-gap:30px;align-content:space-between}.seker{padding:160px 70px 0 24px}.bahce{padding:160px 24px 0 70px}.yazi{align-self:start;padding:0}
 .ekran{width:240px;height:350px;object-fit:cover;object-position:50% 0}.maskot{width:170px;left:4%}.ari{top:auto;bottom:350px;right:9%}}
-@media(max-width:800px){.tepe .serit{align-items:start}.tepe .marka{gap:16px}.tepe h1{flex:none}.tepe h1 img{width:92px}
-.kapilar{grid-template-columns:1fr;min-height:0}.seker{padding:40px 20px 0}
+@media(max-width:800px){.tepe h1{width:124px;padding:8px 20px 10px;border-radius:0 0 26px 26px}.tepe h1 img{width:84px}.tepe .dil{top:12px;right:12px;padding:8px 14px 5px;font-size:1rem}
+.kapilar{grid-template-columns:1fr;min-height:0}.seker{padding:122px 20px 0}
 .seker{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}.bahce{margin:-44px 0 0;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);padding:90px 20px 0}
 .maskot{width:132px;bottom:26px;left:-14px}.ari{width:58px;bottom:270px;right:3%}.saksilar{width:96%}
 .soz{padding:60px 0}.soz ul{grid-template-columns:1fr;gap:30px;margin-top:30px}.soz li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center}.soz li img{height:72px;margin:0;grid-row:span 2;justify-self:center}.soz b{align-self:end}.soz li span{align-self:start}}
 </style>
 </head>
 <body>
-<header class="tepe"><div class="ic">
-  <div class="serit"><div class="marka"><h1><img src="../studyo-logo.webp" width="640" height="638" alt="Kavala Studio"></h1><p>Two puzzle games, two different worlds.</p></div><a class="dil" id="dil" href="../" hreflang="tr" lang="tr">Türkçe</a></div>
-</div></header>
+<header class="tepe"><h1><img src="../studyo-logo.webp" width="640" height="638" alt="Kavala Studio"></h1><a class="dil" id="dil" href="../" hreflang="tr" lang="tr">Türkçe</a></header>
 <main>
 <div class="kapilar">
   <section class="kapi seker" aria-label="Candy Doku"><div class="zemin"></div>
