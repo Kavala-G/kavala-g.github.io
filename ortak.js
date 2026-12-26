@@ -1,18 +1,17 @@
-// Dil: sayfa Türkçe yazılı, İngilizcesi data-en içinde. Seçim diğer sayfalarda da hatırlanır.
-const kayitli=(()=>{try{return localStorage.dil}catch(e){}})();
-let dil=kayitli||((navigator.language||"").startsWith("tr")?"tr":"en");
+// Türkçe sayfalar kökte, İngilizceleri en/ altında. en/ elle yazılmaz: _araclar/en-uret.py üretir.
+const dil=document.documentElement.lang, KOK=dil=="en"?"../":"";
 const L=(tr,en)=>dil=="tr"?tr:en, $=i=>document.getElementById(i);
 const SAKIN=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const karis=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-document.querySelectorAll("[data-en]").forEach(e=>e.dataset.tr=e.textContent);
-const BASLIK=[document.title,document.documentElement.dataset.baslikEn];
-function dilYaz(){
-  document.documentElement.lang=dil;document.title=L(...BASLIK);
-  document.querySelectorAll("[data-en]").forEach(e=>e.textContent=e.dataset[dil]);
-  document.querySelectorAll("img[data-dilli]").forEach(e=>e.src=e.dataset.dilli.replace("*",dil));
-  document.querySelectorAll("a[href*='play.google.com']").forEach(e=>e.href=e.href.replace(/&hl=\w+|$/,"&hl="+dil));
-  const d=$("dil");d.textContent=L("English","Türkçe");d.lang=L("en","tr");
-  dispatchEvent(new Event("dil"));
+const sakla=d=>{try{localStorage.dil=d}catch(e){}};
+const diger=L("en","tr");
+$("dil").addEventListener("click",()=>sakla(diger));
+// Ziyaretçinin dili sayfanınkinden farklıysa diğer sürümü öner. Yönlendirme yok: arama motorları iki sürümü de görsün.
+const tercih=(()=>{try{return localStorage.dil}catch(e){}})()||((navigator.language||"").startsWith("tr")?"tr":"en");
+if(tercih!=dil){
+  const o=document.createElement("div");o.className="oneri";o.lang=diger;
+  o.innerHTML=`<a href="${$("dil").getAttribute("href")}">${L("View this page in English","Bu sayfayı Türkçe aç")}</a><button type="button" aria-label="${L("Close","Kapat")}">×</button>`;
+  o.querySelector("a").onclick=()=>sakla(diger);
+  o.querySelector("button").onclick=()=>{sakla(dil);o.remove()};
+  document.body.append(o);
 }
-$("dil").onclick=()=>{dil=L("en","tr");try{localStorage.dil=dil}catch(e){}dilYaz()};
-addEventListener("DOMContentLoaded",dilYaz);

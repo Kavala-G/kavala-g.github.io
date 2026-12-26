@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Candy Doku: Şeker Sudoku | Kavala Studio</title>
-<meta name="description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz.">
+<meta name="description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz." data-en-content="Sudoku meets candy popping. 510 levels, hints and a daily puzzle. Free for Android.">
 <meta property="og:title" content="Candy Doku: Şeker Sudoku | Kavala Studio">
-<meta property="og:description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz.">
-<meta property="og:image" content="https://kavala-g.github.io/paylasim.jpg">
+<meta property="og:description" content="Sudoku ile şeker patlatma bir arada. 510 seviye, ipucu ve günlük bulmaca. Android için ücretsiz." data-en-content="Sudoku meets candy popping. 510 levels, hints and a daily puzzle. Free for Android.">
+<meta property="og:image" content="https://kavala-g.github.io/paylasim.jpg" data-en-content="https://kavala-g.github.io/paylasim-en.jpg">
 <meta property="og:url" content="https://kavala-g.github.io/candydoku">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kavala-g.github.io/candydoku">
+<link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/candydoku">
+<link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/candydoku">
+<link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/candydoku">
 <link rel="icon" href="simge.png">
 <link rel="stylesheet" href="stil.css">
 <style>
@@ -55,13 +58,13 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
 </head>
 <body>
 <header class="ust"><div class="ic">
-  <div class="serit"><a class="marka" href="./"><img src="studyo-k.png" width="192" height="192" alt="">Kavala Studio</a><button class="dil" id="dil" type="button">English</button></div>
+  <div class="serit"><a class="marka" href="./"><img src="studyo-k.png" width="192" height="192" alt="">Kavala Studio</a><a class="dil" id="dil" href="en/candydoku" hreflang="en" lang="en">English</a></div>
   <div class="acilis">
     <div>
       <img class="logo" src="logo.webp" width="900" height="692" alt="Candy Doku">
       <h1 data-en="Solve sudoku, burst the candies">Sudoku çöz, şekerleri patlat</h1>
       <p data-en="Candies take the place of numbers. Finish a row, a column or a 3×3 box and they all burst. Give it a try.">Rakamların yerinde şekerler var. Satırı, sütunu ya da 3×3 bloğu tamamla; hepsi patlasın. Dene bakalım.</p>
-      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku" data-en="Get it on Google Play">Google Play'den indir</a>
+      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr" data-en="Get it on Google Play">Google Play'den indir</a>
     </div>
     <div class="oyun"><div class="tahta" id="tahta"></div><p class="soru" id="soru" aria-live="polite"></p><div class="tepsi" id="tepsi"></div></div>
   </div>
@@ -90,17 +93,17 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
 <img data-dilli="*-07.webp" src="tr-07.webp" width="540" height="960" loading="lazy" alt="Candy Doku 5">
 <img data-dilli="*-08.webp" src="tr-08.webp" width="540" height="960" loading="lazy" alt="Candy Doku 6">
 </div></section>
-<section class="bitis"><div class="ic"><h2 data-en="The candies are ready, the board is waiting">Şekerler hazır, tahta seni bekliyor</h2><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku" data-en="Get it on Google Play">Google Play'den indir</a></div></section>
+<section class="bitis"><div class="ic"><h2 data-en="The candies are ready, the board is waiting">Şekerler hazır, tahta seni bekliyor</h2><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr" data-en="Get it on Google Play">Google Play'den indir</a></div></section>
 </main>
 <footer><div class="ic">
   <div><h2>Kavala Studio</h2><p data-en="We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.">Android için bulmaca oyunları yapıyoruz. Bir hata, bir fikir ya da geçemediğin bir bölüm: bize yaz.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
-  <nav aria-label="Oyunlar"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
-  <nav aria-label="Gizlilik"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
+  <nav aria-label="Oyunlar" data-en-aria-label="Games"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
+  <nav aria-label="Gizlilik" data-en-aria-label="Privacy"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en-href="https://kavala-g.github.io/petalomino-privacy/#en" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
 </div></footer>
 <script src="ortak.js"></script>
 <script>
 let eksik,kilit;
-const resim=n=>`<img src="seker${n}.webp" alt="${L("Şeker","Candy")} ${n}">`;
+const resim=n=>`<img src="${KOK}seker${n}.webp" alt="${L("Şeker","Candy")} ${n}">`;
 function yeni(){
   kilit=false;const s=karis([1,2,3,4,5,6,7,8,9]),b=Math.random()*9|0;eksik=s[b];
   const t=$("tahta");t.classList.remove("patla");
@@ -115,7 +118,7 @@ $("tepsi").onclick=e=>{
   $("soru").textContent=L("Dokuzu da tamam. Patladı!","All nine candies. Boom!");
   setTimeout(()=>$("tahta").classList.add("patla"),350);setTimeout(yeni,1900);
 };
-addEventListener("dil",yeni);
+yeni();
 </script>
 </body>
 </html>

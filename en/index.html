@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavala Studio</title>
+<meta name="description" content="Puzzle games for Android: Candy Doku and Petalomino.">
+<meta property="og:title" content="Kavala Studio">
+<meta property="og:description" content="Puzzle games for Android: Candy Doku and Petalomino.">
+<meta property="og:image" content="https://kavala-g.github.io/studyo.jpg">
+<meta property="og:url" content="https://kavala-g.github.io/en/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kavala-g.github.io/en/">
+<link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/">
+<link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/">
+<link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/">
+<link rel="icon" href="../studyo-k.png">
+<link rel="stylesheet" href="../stil.css">
+<style>
+.tepe{padding:16px 0 18px}
+.tepe .serit{align-items:center}
+.tepe .marka{display:flex;align-items:center;gap:30px}
+.tepe h1 img{width:148px;height:auto}
+.tepe p{font-size:clamp(1.15rem,2.4vw,1.6rem);line-height:1.2;font-weight:700;max-width:16ch}
+.kapilar{display:grid;grid-template-columns:1fr 1fr;min-height:max(600px,calc(100svh - 182px));background:#fff;overflow:hidden;transition:grid-template-columns .55s cubic-bezier(.3,.9,.3,1)}
+.kapi{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:28px;justify-items:center;text-align:center;isolation:isolate;min-width:0}
+.seker{padding:36px 92px 0 36px}.bahce{padding:36px 44px 0 92px}
+.yazi{align-self:center;padding-bottom:130px}
+.ekran{align-self:end;width:clamp(230px,19vw,290px);height:auto;border:5px solid #fff;border-bottom:0;border-radius:28px 28px 0 0;box-shadow:0 10px 34px #17124a66;transition:transform .55s cubic-bezier(.3,1.5,.5,1);transform:translateY(14px)}
+.kapi>.zemin{position:absolute;inset:0;z-index:-1;background-size:cover}
+.seker{clip-path:polygon(0 0,100% 0,calc(100% - 70px) 100%,0 100%)}
+.seker .zemin{background-image:url(../c-diyar.webp);background-position:50% 0}
+.bahce{margin-left:-60px;clip-path:polygon(70px 0,100% 0,100% 100%,0 100%);color:#fff}
+.bahce .zemin{background:url(../p-cayir.webp) 40% 100%/auto 380px repeat-x,linear-gradient(#131144,#211c63 22%,#382f8d 45%,#67479d 72%,#8856a2)}
+.mehtap{position:absolute;z-index:-1;top:-30px;left:50%;translate:-50% 0;width:min(760px,130%);max-width:none}
+.kapi .logo{width:min(340px,100%);margin-inline:auto;height:auto;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.kapi h2{font-size:clamp(1.4rem,2vw,1.8rem);margin:18px auto 0;max-width:20ch}
+.seker h2{background:#fffaf4;padding:12px 16px 8px;border-radius:20px;color:#4a1a8c}
+.kapi .yakinda{margin:10px auto 0}
+.bahce h2{text-shadow:0 2px 12px #17124a}
+.kapi .is{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;align-items:center;margin-top:24px}
+.dolgu{position:absolute;bottom:0;pointer-events:none}
+.maskot{width:210px;bottom:-10px;left:25%;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.saksilar{display:flex;gap:6px;left:50%;translate:-50% 0;width:min(560px,88%);justify-content:center}
+.saksilar img{width:19%;transform-origin:50% 100%;transform:scale(.86);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.ari{position:absolute;width:84px;top:15%;right:15%;animation:uc 7s ease-in-out infinite}
+@keyframes uc{0%,100%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(-46px,26px) rotate(5deg)}70%{transform:translate(18px,44px) rotate(-6deg)}}
+@media(hover:hover) and (min-width:801px){
+.kapilar:has(.seker:hover){grid-template-columns:1.22fr 1fr}.kapilar:has(.bahce:hover){grid-template-columns:1fr 1.22fr}
+.kapi:hover .logo{transform:scale(1.04)}.kapi:hover .ekran{transform:none}.seker:hover .maskot{transform:translateY(-14px) rotate(-3deg)}
+.bahce:hover .saksilar img{transform:scale(1.08)}.bahce:hover .saksilar img:nth-child(2n){transition-delay:.07s}.bahce:hover .saksilar img:nth-child(3n){transition-delay:.13s}}
+.soz{padding:88px 0 96px}
+.soz h2{max-width:17ch}
+.soz ul{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:44px}
+.soz li img{height:96px;width:auto;margin-bottom:14px}
+.soz b{display:block;font-size:1.35rem;font-weight:800;line-height:1.2;margin-bottom:4px}
+@media(max-width:1180px){.kapi{grid-template-columns:1fr;row-gap:30px;align-content:space-between}.seker{padding:40px 70px 0 24px}.bahce{padding:40px 24px 0 70px}.yazi{align-self:start;padding:0}
+.ekran{width:240px;height:350px;object-fit:cover;object-position:50% 0}.maskot{width:170px;left:4%}.ari{top:auto;bottom:350px;right:9%}}
+@media(max-width:800px){.tepe .serit{align-items:start}.tepe .marka{gap:16px}.tepe h1{flex:none}.tepe h1 img{width:92px}
+.kapilar{grid-template-columns:1fr;min-height:0}.seker{padding:40px 20px 0}
+.seker{clip-path:polygon(0 0,100% 0,100% calc(100% - 44px),0 100%)}.bahce{margin:-44px 0 0;clip-path:polygon(0 44px,100% 0,100% 100%,0 100%);padding:90px 20px 0}
+.maskot{width:132px;bottom:26px;left:-14px}.ari{width:58px;bottom:270px;right:3%}.saksilar{width:96%}
+.soz{padding:60px 0}.soz ul{grid-template-columns:1fr;gap:30px;margin-top:30px}.soz li{display:grid;grid-template-columns:84px 1fr;column-gap:18px;align-items:center}.soz li img{height:72px;margin:0;grid-row:span 2;justify-self:center}.soz b{align-self:end}.soz li span{align-self:start}}
+</style>
+</head>
+<body>
+<header class="tepe"><div class="ic">
+  <div class="serit"><div class="marka"><h1><img src="../studyo-logo.webp" width="640" height="638" alt="Kavala Studio"></h1><p>Two puzzle games, two different worlds.</p></div><a class="dil" id="dil" href="../" hreflang="tr" lang="tr">Türkçe</a></div>
+</div></header>
+<main>
+<div class="kapilar">
+  <section class="kapi seker" aria-label="Candy Doku"><div class="zemin"></div>
+    <div class="yazi"><img class="logo" src="../logo.webp" width="900" height="692" alt="Candy Doku">
+    <h2>Solve sudoku, burst the candies</h2>
+    <div class="is"><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=en">Get it on Google Play</a><a class="dugme mor" href="candydoku">Explore the game</a></div></div>
+    <img class="ekran" src="../c-oynanis-en.webp" width="364" height="752" alt="Candy Doku gameplay: candies, ice, jellies and locks on a 9×9 board">
+    <img class="dolgu maskot" src="../c-maskot_mutlu.webp" width="640" height="421" alt="">
+  </section>
+  <section class="kapi bahce" aria-label="Petalomino"><div class="zemin"></div>
+    <img class="mehtap" src="../p-ay.webp" width="1080" height="700" alt="">
+    <img class="ari" src="../p-ari.webp" width="220" height="220" alt="">
+    <div class="yazi"><img class="logo" src="../p-logo.webp" width="1000" height="436" alt="Petalomino">
+    <h2>Bring colors together, grow your garden</h2>
+    <p class="yakinda">Coming soon to Google Play</p>
+    <div class="is"><a class="dugme sari" href="mailto:kavalastudio.dev@gmail.com?subject=Tell%20me%20when%20Petalomino%20is%20out&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Petalomino%20is%20out%20on%20Google%20Play.">Tell me when it's out</a><a class="dugme mor" href="petalomino">Explore the game</a></div></div>
+    <img class="ekran" src="../p-oynanis-en.webp" width="426" height="768" alt="Petalomino gameplay: blooming flowers burst in a chain across the board">
+    <div class="dolgu saksilar"><img src="../p-bitki0-4.webp" width="200" height="260" alt=""><img src="../p-bitki1-4.webp" width="200" height="260" alt=""><img src="../p-bitki2-4.webp" width="200" height="260" alt=""><img src="../p-bitki3-4.webp" width="200" height="260" alt=""><img src="../p-bitki4-4.webp" width="200" height="260" alt=""></div>
+  </section>
+</div>
+<section class="soz"><div class="ic">
+  <h2>Install, open, play</h2>
+  <ul>
+    <li><img src="../c-lolipop.webp" width="136" height="192" alt=""><b>Works offline</b><span>On a plane, on the subway or in a village with no signal. You only need internet for ads and purchases.</span></li>
+    <li><img src="../p-cicek0.webp" width="160" height="160" alt=""><b>No sign-up</b><span>You don't create an account with us. Open the game and start playing.</span></li>
+    <li><img src="../c-sandik_acik.webp" width="240" height="200" alt=""><b>Free to play</b><span>Our games contain ads. You can remove the ones between games with a one-time purchase.</span></li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="ic">
+  <div><h2>Kavala Studio</h2><p>We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
+  <nav aria-label="Games"><a href="./">Home</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
+  <nav aria-label="Privacy"><a href="https://kavala-g.github.io/candydoku-privacy/">Candy Doku privacy policy</a><a href="https://kavala-g.github.io/petalomino-privacy/#en">Petalomino privacy policy</a></nav>
+</div></footer>
+<script src="../ortak.js"></script>
+</body>
+</html>

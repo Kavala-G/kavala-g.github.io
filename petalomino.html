@@ -4,13 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petalomino: Çiçek Blok Bulmaca | Kavala Studio</title>
-<meta name="description" content="Blokları yerleştir, çiçek açtır, zincirle patlat ve kendi bahçeni büyüt. Yakında Google Play'de.">
+<meta name="description" content="Blokları yerleştir, çiçek açtır, zincirle patlat ve kendi bahçeni büyüt. Yakında Google Play'de." data-en-content="Place blocks, make flowers bloom, burst them in chains and grow your own garden. Coming soon to Google Play.">
 <meta property="og:title" content="Petalomino: Çiçek Blok Bulmaca | Kavala Studio">
-<meta property="og:description" content="Blokları yerleştir, çiçek açtır, zincirle patlat ve kendi bahçeni büyüt. Yakında Google Play'de.">
+<meta property="og:description" content="Blokları yerleştir, çiçek açtır, zincirle patlat ve kendi bahçeni büyüt. Yakında Google Play'de." data-en-content="Place blocks, make flowers bloom, burst them in chains and grow your own garden. Coming soon to Google Play.">
 <meta property="og:image" content="https://kavala-g.github.io/p-paylasim.jpg">
 <meta property="og:url" content="https://kavala-g.github.io/petalomino">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://kavala-g.github.io/petalomino">
+<link rel="alternate" hreflang="tr" href="https://kavala-g.github.io/petalomino">
+<link rel="alternate" hreflang="en" href="https://kavala-g.github.io/en/petalomino">
+<link rel="alternate" hreflang="x-default" href="https://kavala-g.github.io/en/petalomino">
 <link rel="icon" href="p-simge.png">
 <link rel="stylesheet" href="stil.css">
 <style>
@@ -23,6 +26,7 @@ body{background:var(--gece);color:#fff}
 h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;font-weight:800;margin:22px 0 12px;text-wrap:balance;text-shadow:0 2px 14px #211c63}
 .acilis p{max-width:42ch;text-shadow:0 1px 8px #211c63}
 .acilis .yakinda{margin-top:24px}
+.acilis .dugme{margin:14px 0 0}
 .oyun{text-align:center;position:relative}
 .tahta{position:relative;aspect-ratio:1;background:url(p-tahta.webp) 0 0/100% 100%}
 .tahta img{position:absolute;width:10%;height:10%;left:calc(10% + var(--x)*10%);top:calc(10% + var(--y)*10%)}
@@ -71,6 +75,7 @@ h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;font-weight:800;margin:22px
 .ekranlar{background:#5b2fc0}
 .bitis{text-align:center;padding:80px 0 88px;background:linear-gradient(#5b2fc0,#17124a)}
 .bitis h2{max-width:22ch;margin:0 auto 24px}
+.bitis .yakinda{margin:0 auto 18px}
 footer{background:#0f0c38}
 @media(max-width:800px){.gok{padding-bottom:70px}.acilis{grid-template-columns:1fr;gap:30px}.ay{width:640px;left:-130px}.cayir{height:300px}
 .yol{padding:60px 0}.yol .adimlar{grid-template-columns:1fr;gap:34px;margin-top:28px}.sahne{height:auto;margin-bottom:12px}
@@ -80,13 +85,13 @@ footer{background:#0f0c38}
 </head>
 <body>
 <header class="gok"><img class="ay" src="p-ay.webp" width="1080" height="700" alt=""><div class="cayir"></div><div class="ic">
-  <div class="serit"><a class="marka" href="./"><img src="studyo-k.png" width="192" height="192" alt="">Kavala Studio</a><button class="dil" id="dil" type="button">English</button></div>
+  <div class="serit"><a class="marka" href="./"><img src="studyo-k.png" width="192" height="192" alt="">Kavala Studio</a><a class="dil" id="dil" href="en/petalomino" hreflang="en" lang="en">English</a></div>
   <div class="acilis">
     <div>
       <img class="logo" src="p-logo.webp" width="1000" height="436" alt="Petalomino">
       <h1 data-en="Bring colors together, grow your garden">Renkleri birleştir, bahçeni büyüt</h1>
       <p data-en="A block puzzle where color really matters. Five blocks of the same color turn into a flower. Every flower you burst goes to your garden. Give it a try.">Rengin gerçekten önemli olduğu bir blok bulmaca. Aynı renkten beş blok yan yana gelince çiçek açar. Patlattığın her çiçek bahçene gider. Dene bakalım.</p>
-      <span class="yakinda" data-en="Coming soon to Google Play">Yakında Google Play'de</span>
+      <span class="yakinda" data-en="Coming soon to Google Play">Yakında Google Play'de</span><a class="dugme sari" href="mailto:kavalastudio.dev@gmail.com?subject=Petalomino%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver&amp;body=Merhaba%2C%20Petalomino%20Google%20Play%27e%20%C3%A7%C4%B1k%C4%B1nca%20bana%20haber%20verir%20misiniz%3F" data-en-href="mailto:kavalastudio.dev@gmail.com?subject=Tell%20me%20when%20Petalomino%20is%20out&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Petalomino%20is%20out%20on%20Google%20Play." data-en="Tell me when it's out">Çıkınca haber ver</a>
     </div>
     <div class="oyun"><div class="tahta" id="tahta"></div><div class="panel"><p class="soru" id="soru" aria-live="polite"></p><div class="tepsi" id="tepsi"></div><div class="bahcem" id="bahcem"></div></div></div>
   </div>
@@ -105,7 +110,7 @@ footer{background:#0f0c38}
 </section>
 <section class="tema"><div class="ic">
   <h2 data-en="Seven worlds, same garden rules">Yedi dünya, aynı bahçe kuralı</h2>
-  <div class="duzen"><fieldset class="secim" id="secim" aria-label="Tema"><label><input type="radio" name="tema" value="classic" checked><span data-en="Night garden">Gece bahçesi</span></label><label><input type="radio" name="tema" value="candy"><span data-en="Candy">Şeker</span></label><label><input type="radio" name="tema" value="ocean"><span data-en="Ocean">Okyanus</span></label><label><input type="radio" name="tema" value="forest"><span data-en="Forest">Orman</span></label><label><input type="radio" name="tema" value="sunset"><span data-en="Sunset">Gün batımı</span></label><label><input type="radio" name="tema" value="neon"><span data-en="Neon">Neon</span></label><label><input type="radio" name="tema" value="royal"><span data-en="Royal">Kraliyet</span></label></fieldset>
+  <div class="duzen"><fieldset class="secim" id="secim" aria-label="Tema" data-en-aria-label="Theme"><label><input type="radio" name="tema" value="classic" checked><span data-en="Night garden">Gece bahçesi</span></label><label><input type="radio" name="tema" value="candy"><span data-en="Candy">Şeker</span></label><label><input type="radio" name="tema" value="ocean"><span data-en="Ocean">Okyanus</span></label><label><input type="radio" name="tema" value="forest"><span data-en="Forest">Orman</span></label><label><input type="radio" name="tema" value="sunset"><span data-en="Sunset">Gün batımı</span></label><label><input type="radio" name="tema" value="neon"><span data-en="Neon">Neon</span></label><label><input type="radio" name="tema" value="royal"><span data-en="Royal">Kraliyet</span></label></fieldset>
   <img class="onizle" id="onizle" src="p-tema-classic.webp" width="1200" height="860" alt="Petalomino"></div>
 </div></section>
 <section class="ekranlar"><div class="ic"><h2 data-en="No timer, no rush">Süre yok, acele yok</h2></div>
@@ -116,12 +121,12 @@ footer{background:#0f0c38}
 <img data-dilli="p-*-6.webp" src="p-tr-6.webp" width="540" height="960" loading="lazy" alt="Petalomino 4">
 <img data-dilli="p-*-7.webp" src="p-tr-7.webp" width="540" height="960" loading="lazy" alt="Petalomino 5">
 </div></section>
-<section class="bitis"><div class="ic"><h2 data-en="The garden gate opens soon">Bahçenin kapısı yakında açılıyor</h2><span class="yakinda" data-en="Coming soon to Google Play">Yakında Google Play'de</span></div></section>
+<section class="bitis"><div class="ic"><h2 data-en="The garden gate opens soon">Bahçenin kapısı yakında açılıyor</h2><span class="yakinda" data-en="Coming soon to Google Play">Yakında Google Play'de</span><a class="dugme sari" href="mailto:kavalastudio.dev@gmail.com?subject=Petalomino%20%C3%A7%C4%B1k%C4%B1nca%20haber%20ver&amp;body=Merhaba%2C%20Petalomino%20Google%20Play%27e%20%C3%A7%C4%B1k%C4%B1nca%20bana%20haber%20verir%20misiniz%3F" data-en-href="mailto:kavalastudio.dev@gmail.com?subject=Tell%20me%20when%20Petalomino%20is%20out&amp;body=Hi%2C%20please%20let%20me%20know%20when%20Petalomino%20is%20out%20on%20Google%20Play." data-en="Tell me when it's out">Çıkınca haber ver</a></div></section>
 </main>
 <footer><div class="ic">
   <div><h2>Kavala Studio</h2><p data-en="We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.">Android için bulmaca oyunları yapıyoruz. Bir hata, bir fikir ya da geçemediğin bir bölüm: bize yaz.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
-  <nav aria-label="Oyunlar"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
-  <nav aria-label="Gizlilik"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
+  <nav aria-label="Oyunlar" data-en-aria-label="Games"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
+  <nav aria-label="Gizlilik" data-en-aria-label="Privacy"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en-href="https://kavala-g.github.io/petalomino-privacy/#en" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
 </div></footer>
 <script src="ortak.js"></script>
 <script>
@@ -131,15 +136,15 @@ const evre=[0,0,0,0,0];let renk=0,kilit,tur=0;
 const bekle=ms=>new Promise(r=>setTimeout(r,SAKIN?Math.min(ms,500):ms));
 const AD=[["Pembe","Pink"],["Sarı","Yellow"],["Yeşil","Green"],["Mavi","Blue"],["Mor","Purple"]];
 const kod=(h,c)=>h=="C"?c:(c+1+"abde".indexOf(h))%5;
-const kare=(ad,x,y,sinif="",i=0)=>`<img class="${sinif}" src="${ad}.webp" alt="" style="--x:${x};--y:${y};--i:${i}">`;
-const bitki=c=>evre[c]?`p-bitki${c}-${evre[c]}.webp`:"p-bitki-bos.webp";
+const kare=(ad,x,y,sinif="",i=0)=>`<img class="${sinif}" src="${KOK}${ad}.webp" alt="" style="--x:${x};--y:${y};--i:${i}">`;
+const bitki=c=>evre[c]?`${KOK}p-bitki${c}-${evre[c]}.webp`:KOK+"p-bitki-bos.webp";
 function bahce(){$("bahcem").innerHTML=evre.map((_,c)=>`<img src="${bitki(c)}" width="200" height="260" alt="">`).join("")}
 function yeni(){
   kilit=false;let h="";
   DUZEN.forEach((s,y)=>[...s].forEach((k,x)=>{if(k=="_")h+=`<div class="bosluk" style="--x:${x};--y:${y}"></div>`;else if(k!=".")h+=kare("p-blok"+kod(k,renk),x,y)}));
   $("tahta").innerHTML=h;
   $("soru").textContent=L("Boşluğa hangi renk gelsin?","Which color goes in the gap?");
-  $("tepsi").innerHTML=karis([renk,kod("d",renk),kod("e",renk)]).map(c=>`<button type="button" data-c="${c}" aria-label="${L(...AD[c])}"><img src="p-blok${c}.webp" alt=""></button>`).join("");
+  $("tepsi").innerHTML=karis([renk,kod("d",renk),kod("e",renk)]).map(c=>`<button type="button" data-c="${c}" aria-label="${L(...AD[c])}"><img src="${KOK}p-blok${c}.webp" alt=""></button>`).join("");
 }
 $("tepsi").onclick=async e=>{
   const b=e.target.closest("button");if(!b||kilit)return;kilit=true;const benim=++tur;
@@ -148,13 +153,13 @@ $("tepsi").onclick=async e=>{
   t.querySelector(".bosluk").outerHTML=kare("p-blok"+c,3,5,"dus");
   await bekle(420);if(benim!=tur)return;
   if(c==renk){
-    satir().forEach(i=>{const x=+i.style.getPropertyValue("--x");if(x>0&&x<6){i.src=`p-acik${c}.webp`;i.className="";void i.offsetWidth;i.style.setProperty("--i",x);i.className="ac"}});
+    satir().forEach(i=>{const x=+i.style.getPropertyValue("--x");if(x>0&&x<6){i.src=`${KOK}p-acik${c}.webp`;i.className="";void i.offsetWidth;i.style.setProperty("--i",x);i.className="ac"}});
     $("soru").textContent=L("Beşi bir araya geldi, çiçek açtı!","Five together. They bloomed!");
     await bekle(1100);if(benim!=tur)return;
   }
   const hedef=$("bahcem").children[c].getBoundingClientRect();
   if(c==renk&&!SAKIN)satir().filter(i=>i.className=="ac").forEach((i,n)=>{
-    const r=i.getBoundingClientRect(),u=new Image();u.src=`p-cicek${c}.webp`;u.alt="";u.className="ucan";document.body.append(u);
+    const r=i.getBoundingClientRect(),u=new Image();u.src=`${KOK}p-cicek${c}.webp`;u.alt="";u.className="ucan";document.body.append(u);
     const a=`translate(${r.left}px,${r.top}px)`,o=`translate(${(r.left+hedef.left)/2+(n-2)*30}px,${r.top-60}px) scale(1.3) rotate(120deg)`,s=`translate(${hedef.left+hedef.width/2-22}px,${hedef.top+hedef.height/3}px) scale(.5) rotate(300deg)`;
     u.animate([{transform:a},{transform:o},{transform:s}],{duration:900,delay:n*60,easing:"ease-in-out",fill:"both"}).onfinish=()=>u.remove();
   });
@@ -168,10 +173,10 @@ $("tepsi").onclick=async e=>{
   await bekle(1700);if(benim!=tur)return;
   if(c==renk)renk=(renk+1)%5;yeni();
 };
-addEventListener("dil",()=>{tur++;bahce();yeni()});
-$("secim").onchange=e=>{$("onizle").src=`p-tema-${e.target.value}.webp`};
+bahce();yeni();
+$("secim").onchange=e=>{$("onizle").src=`${KOK}p-tema-${e.target.value}.webp`};
 // Resimler önceden yüklensin, ilk hamlede gecikme olmasın.
-addEventListener("load",()=>{for(let c=0;c<5;c++)["acik"+c,"cicek"+c,`bitki${c}-2`,`bitki${c}-4`].forEach(n=>new Image().src=`p-${n}.webp`);document.querySelectorAll("#secim input").forEach(i=>new Image().src=`p-tema-${i.value}.webp`)});
+addEventListener("load",()=>{for(let c=0;c<5;c++)["acik"+c,"cicek"+c,`bitki${c}-2`,`bitki${c}-4`].forEach(n=>new Image().src=`${KOK}p-${n}.webp`);document.querySelectorAll("#secim input").forEach(i=>new Image().src=`${KOK}p-tema-${i.value}.webp`)});
 </script>
 </body>
 </html>
