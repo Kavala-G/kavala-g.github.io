@@ -22,7 +22,7 @@
 .logo{width:min(400px,86%);height:auto;margin-left:-14px}
 h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16px 0 12px;text-wrap:balance}
 .acilis p{max-width:42ch}
-.acilis .dugme{margin-top:24px}
+.acilis .rozet{margin-top:24px}
 .oyun{justify-self:center;width:min(400px,100%);text-align:center}
 .tahta{display:grid;grid-template-columns:repeat(3,1fr);border:10px solid transparent;border-radius:30px;background:linear-gradient(#fffaf3,#fffaf3) padding-box,repeating-linear-gradient(45deg,#e8324f 0 14px,#fff 14px 28px) border-box;box-shadow:0 14px 0 #6d33b8}
 .tahta div{aspect-ratio:1;padding:7%;border:1px solid #f0c9dc}
@@ -54,7 +54,7 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
 @media(max-width:800px){.acilis,.kutu{grid-template-columns:1fr;gap:36px}.ust{padding-bottom:64px}.engeller{padding:56px 0 60px}
 .sira{grid-template-columns:1fr}.sira li{display:grid;grid-template-columns:72px 1fr;column-gap:18px;text-align:left;padding:14px 18px;border:0;border-top:2px solid #f0c9dc;align-items:center}.sira img{grid-row:span 2;width:72px;margin:0}.sira b{align-self:end}.sira span{align-self:start}
 .acilis{gap:18px;margin-top:4px}.acilis>div:first-child{display:grid;grid-template-columns:128px 1fr;column-gap:14px;align-items:center}
-.logo{width:128px;margin:0}h1{font-size:1.55rem;margin:0}.acilis p{grid-column:span 2;font-size:1rem;line-height:1.45;margin-top:8px}.acilis .dugme{grid-column:span 2;justify-self:start;margin-top:12px}
+.logo{width:128px;margin:0}h1{font-size:1.55rem;margin:0}.acilis p{grid-column:span 2;font-size:1rem;line-height:1.45;margin-top:8px}.acilis .rozet{grid-column:span 2;justify-self:start;margin-top:12px}
 .tahta{width:min(264px,100%);margin:auto;box-shadow:0 9px 0 #6d33b8}.soru{margin:20px auto 8px!important}
 .diyar{padding:44px 0}.kutu{padding:30px 26px;gap:18px}.kutu img{max-width:240px;margin:auto}}
 </style>
@@ -67,7 +67,7 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
       <img class="logo" src="../logo.webp" width="900" height="692" alt="Candy Doku">
       <h1>Solve sudoku, burst the candies</h1>
       <p>Candies take the place of numbers. Finish a row, a column or a 3×3 box and they all burst. Give it a try.</p>
-      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=en">Get it on Google Play</a>
+      <a class="rozet" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=en"><img src="../play-rozet-en.png" width="646" height="192" alt="Get it on Google Play"></a>
     </div>
     <div class="oyun"><div class="tahta" id="tahta"></div><p class="soru" id="soru" aria-live="polite"></p><div class="tepsi" id="tepsi"></div></div>
   </div>
@@ -88,20 +88,21 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
   <img src="../c-maskot_sasgin.webp" width="640" height="468" alt="">
 </div></div></section>
 <section class="ekranlar"><div class="ic"><h2>510 levels, a daily puzzle and classic sudoku</h2></div>
-<div class="kaydir" tabindex="0" role="group" aria-label="Candy Doku">
-<img src="../en-01.webp" width="540" height="960" loading="lazy" alt="Puzzle board: level 64 with ice and jelly cells and three hearts">
-<img src="../en-02.webp" width="540" height="960" loading="lazy" alt="Bulb hint explaining why candy 8 fits in only one cell">
-<img src="../en-03.webp" width="540" height="960" loading="lazy" alt="Level complete screen with three stars, candy coins and a hammer reward">
-<img src="../en-04.webp" width="540" height="960" loading="lazy" alt="Level map: the path to Bubblegum Island with stars and a locked chapter">
-<img src="../en-07.webp" width="540" height="960" loading="lazy" alt="Classic Sudoku mode on Hard: a board without obstacles">
-<img src="../en-08.webp" width="540" height="960" loading="lazy" alt="Lock and key obstacle: the key cell opens the locked cells">
+<div class="kaydir" role="group" aria-label="Candy Doku screenshots">
+<button type="button" aria-haspopup="dialog"><img src="../en-01.webp" width="540" height="960" loading="lazy" alt="Puzzle board: level 64 with ice and jelly cells and three hearts"></button>
+<button type="button" aria-haspopup="dialog"><img src="../en-02.webp" width="540" height="960" loading="lazy" alt="Bulb hint explaining why candy 8 fits in only one cell"></button>
+<button type="button" aria-haspopup="dialog"><img src="../en-03.webp" width="540" height="960" loading="lazy" alt="Level complete screen with three stars, candy coins and a hammer reward"></button>
+<button type="button" aria-haspopup="dialog"><img src="../en-04.webp" width="540" height="960" loading="lazy" alt="Level map: the path to Bubblegum Island with stars and a locked chapter"></button>
+<button type="button" aria-haspopup="dialog"><img src="../en-07.webp" width="540" height="960" loading="lazy" alt="Classic Sudoku mode on Hard: a board without obstacles"></button>
+<button type="button" aria-haspopup="dialog"><img src="../en-08.webp" width="540" height="960" loading="lazy" alt="Lock and key obstacle: the key cell opens the locked cells"></button>
 </div></section>
-<section class="bitis"><div class="ic"><h2>The candies are ready, the board is waiting</h2><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=en">Get it on Google Play</a></div></section>
+<section class="bitis"><div class="ic"><h2>The candies are ready, the board is waiting</h2><a class="rozet" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=en"><img src="../play-rozet-en.png" width="646" height="192" alt="Get it on Google Play"></a></div></section>
 </main>
 <footer><div class="ic">
   <div><h2>Kavala Studio</h2><p>We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
   <nav aria-label="Games"><a href="./">Home</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
   <nav aria-label="Privacy"><a href="https://kavala-g.github.io/candydoku-privacy/">Candy Doku privacy policy</a><a href="https://kavala-g.github.io/petalomino-privacy/#en">Petalomino privacy policy</a></nav>
+<p class="marka-notu">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </div></footer>
 <script src="../ortak.js"></script>
 <script>

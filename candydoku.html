@@ -22,7 +22,7 @@
 .logo{width:min(400px,86%);height:auto;margin-left:-14px}
 h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16px 0 12px;text-wrap:balance}
 .acilis p{max-width:42ch}
-.acilis .dugme{margin-top:24px}
+.acilis .rozet{margin-top:24px}
 .oyun{justify-self:center;width:min(400px,100%);text-align:center}
 .tahta{display:grid;grid-template-columns:repeat(3,1fr);border:10px solid transparent;border-radius:30px;background:linear-gradient(#fffaf3,#fffaf3) padding-box,repeating-linear-gradient(45deg,#e8324f 0 14px,#fff 14px 28px) border-box;box-shadow:0 14px 0 #6d33b8}
 .tahta div{aspect-ratio:1;padding:7%;border:1px solid #f0c9dc}
@@ -54,7 +54,7 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
 @media(max-width:800px){.acilis,.kutu{grid-template-columns:1fr;gap:36px}.ust{padding-bottom:64px}.engeller{padding:56px 0 60px}
 .sira{grid-template-columns:1fr}.sira li{display:grid;grid-template-columns:72px 1fr;column-gap:18px;text-align:left;padding:14px 18px;border:0;border-top:2px solid #f0c9dc;align-items:center}.sira img{grid-row:span 2;width:72px;margin:0}.sira b{align-self:end}.sira span{align-self:start}
 .acilis{gap:18px;margin-top:4px}.acilis>div:first-child{display:grid;grid-template-columns:128px 1fr;column-gap:14px;align-items:center}
-.logo{width:128px;margin:0}h1{font-size:1.55rem;margin:0}.acilis p{grid-column:span 2;font-size:1rem;line-height:1.45;margin-top:8px}.acilis .dugme{grid-column:span 2;justify-self:start;margin-top:12px}
+.logo{width:128px;margin:0}h1{font-size:1.55rem;margin:0}.acilis p{grid-column:span 2;font-size:1rem;line-height:1.45;margin-top:8px}.acilis .rozet{grid-column:span 2;justify-self:start;margin-top:12px}
 .tahta{width:min(264px,100%);margin:auto;box-shadow:0 9px 0 #6d33b8}.soru{margin:20px auto 8px!important}
 .diyar{padding:44px 0}.kutu{padding:30px 26px;gap:18px}.kutu img{max-width:240px;margin:auto}}
 </style>
@@ -67,7 +67,7 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
       <img class="logo" src="logo.webp" width="900" height="692" alt="Candy Doku">
       <h1 data-en="Solve sudoku, burst the candies">Sudoku çöz, şekerleri patlat</h1>
       <p data-en="Candies take the place of numbers. Finish a row, a column or a 3×3 box and they all burst. Give it a try.">Rakamların yerinde şekerler var. Satırı, sütunu ya da 3×3 bloğu tamamla; hepsi patlasın. Dene bakalım.</p>
-      <a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr" data-en="Get it on Google Play">Google Play'den indir</a>
+      <a class="rozet" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr"><img data-dilli="play-rozet-*.png" src="play-rozet-tr.png" width="646" height="192" alt="Google Play'den indirin" data-en-alt="Get it on Google Play"></a>
     </div>
     <div class="oyun"><div class="tahta" id="tahta"></div><p class="soru" id="soru" aria-live="polite"></p><div class="tepsi" id="tepsi"></div></div>
   </div>
@@ -88,20 +88,21 @@ h1{font-size:clamp(2rem,4.4vw,3.1rem);line-height:1.08;font-weight:800;margin:16
   <img src="c-maskot_sasgin.webp" width="640" height="468" alt="">
 </div></div></section>
 <section class="ekranlar"><div class="ic"><h2 data-en="510 levels, a daily puzzle and classic sudoku">510 seviye, günlük bulmaca ve klasik sudoku</h2></div>
-<div class="kaydir" tabindex="0" role="group" aria-label="Candy Doku">
-<img data-dilli="*-01.webp" src="tr-01.webp" width="540" height="960" loading="lazy" alt="Bulmaca tahtası: kafesli hücreler, jöleler ve üç canla 128. seviye" data-en-alt="Puzzle board: level 64 with ice and jelly cells and three hearts">
-<img data-dilli="*-02.webp" src="tr-02.webp" width="540" height="960" loading="lazy" alt="Ampul ipucu: 5 şekerinin neden yalnızca bir hücreye sığdığını anlatıyor" data-en-alt="Bulb hint explaining why candy 8 fits in only one cell">
-<img data-dilli="*-03.webp" src="tr-03.webp" width="540" height="960" loading="lazy" alt="Sayaçlı bombaların ve buzlu hücrelerin olduğu 211. seviye" data-en-alt="Level complete screen with three stars, candy coins and a hammer reward">
-<img data-dilli="*-04.webp" src="tr-04.webp" width="540" height="960" loading="lazy" alt="Seviye haritası: Sakız Adası yolu, yıldızlar ve kilitli bölüm" data-en-alt="Level map: the path to Bubblegum Island with stars and a locked chapter">
-<img data-dilli="*-07.webp" src="tr-07.webp" width="540" height="960" loading="lazy" alt="Klasik Sudoku modu, Zor seviye: engelsiz tahta" data-en-alt="Classic Sudoku mode on Hard: a board without obstacles">
-<img data-dilli="*-08.webp" src="tr-08.webp" width="540" height="960" loading="lazy" alt="Kilit ve anahtar engeli: anahtarlı hücre kilitleri açıyor" data-en-alt="Lock and key obstacle: the key cell opens the locked cells">
+<div class="kaydir" role="group" aria-label="Candy Doku ekran görüntüleri" data-en-aria-label="Candy Doku screenshots">
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-01.webp" src="tr-01.webp" width="540" height="960" loading="lazy" alt="Bulmaca tahtası: kafesli hücreler, jöleler ve üç canla 128. seviye" data-en-alt="Puzzle board: level 64 with ice and jelly cells and three hearts"></button>
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-02.webp" src="tr-02.webp" width="540" height="960" loading="lazy" alt="Ampul ipucu: 5 şekerinin neden yalnızca bir hücreye sığdığını anlatıyor" data-en-alt="Bulb hint explaining why candy 8 fits in only one cell"></button>
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-03.webp" src="tr-03.webp" width="540" height="960" loading="lazy" alt="Sayaçlı bombaların ve buzlu hücrelerin olduğu 211. seviye" data-en-alt="Level complete screen with three stars, candy coins and a hammer reward"></button>
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-04.webp" src="tr-04.webp" width="540" height="960" loading="lazy" alt="Seviye haritası: Sakız Adası yolu, yıldızlar ve kilitli bölüm" data-en-alt="Level map: the path to Bubblegum Island with stars and a locked chapter"></button>
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-07.webp" src="tr-07.webp" width="540" height="960" loading="lazy" alt="Klasik Sudoku modu, Zor seviye: engelsiz tahta" data-en-alt="Classic Sudoku mode on Hard: a board without obstacles"></button>
+<button type="button" aria-haspopup="dialog"><img data-dilli="*-08.webp" src="tr-08.webp" width="540" height="960" loading="lazy" alt="Kilit ve anahtar engeli: anahtarlı hücre kilitleri açıyor" data-en-alt="Lock and key obstacle: the key cell opens the locked cells"></button>
 </div></section>
-<section class="bitis"><div class="ic"><h2 data-en="The candies are ready, the board is waiting">Şekerler hazır, tahta seni bekliyor</h2><a class="dugme" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr" data-en="Get it on Google Play">Google Play'den indir</a></div></section>
+<section class="bitis"><div class="ic"><h2 data-en="The candies are ready, the board is waiting">Şekerler hazır, tahta seni bekliyor</h2><a class="rozet" href="https://play.google.com/store/apps/details?id=com.kavalastudio.candydoku&amp;hl=tr"><img data-dilli="play-rozet-*.png" src="play-rozet-tr.png" width="646" height="192" alt="Google Play'den indirin" data-en-alt="Get it on Google Play"></a></div></section>
 </main>
 <footer><div class="ic">
   <div><h2>Kavala Studio</h2><p data-en="We make puzzle games for Android. Write to us about anything: a bug, an idea or a level you can't finish.">Android için bulmaca oyunları yapıyoruz. Bir hata, bir fikir ya da geçemediğin bir bölüm: bize yaz.</p><p><a href="mailto:kavalastudio.dev@gmail.com">kavalastudio.dev@gmail.com</a></p></div>
   <nav aria-label="Oyunlar" data-en-aria-label="Games"><a href="./" data-en="Home">Ana sayfa</a><a href="candydoku">Candy Doku</a><a href="petalomino">Petalomino</a></nav>
   <nav aria-label="Gizlilik" data-en-aria-label="Privacy"><a href="https://kavala-g.github.io/candydoku-privacy/" data-en="Candy Doku privacy policy">Candy Doku gizlilik politikası</a><a href="https://kavala-g.github.io/petalomino-privacy/" data-en-href="https://kavala-g.github.io/petalomino-privacy/#en" data-en="Petalomino privacy policy">Petalomino gizlilik politikası</a></nav>
+<p class="marka-notu" data-en="Google Play and the Google Play logo are trademarks of Google LLC.">Google Play ve Google Play logosu, Google LLC'nin ticari markalarıdır.</p>
 </div></footer>
 <script src="ortak.js"></script>
 <script>
